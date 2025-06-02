@@ -22,6 +22,7 @@ const SelectedChatContext = createContext<SelectedChatContextType | undefined>(u
 export function SelectedChatProvider({children}: { children: ReactNode }) {
     const [selectedId, setSelectedId] = useState<string | null>(null);
     const [history, setHistory] = useState<Message[] | undefined>(undefined);
+
     return (
         <SelectedChatContext.Provider value={{selectedId, setSelectedId, history, setHistory}}>
             {children}

@@ -32,11 +32,18 @@ export default function ChatHistorySidebar() {
                 .order('updated_at', {ascending: false});
 
             if (error) throw error;
-            setChats(data || []);
-            if (data && data.length > 0 && !selectedId) {
-                setSelectedId(data[0].id);
-                setHistory(data[0].message_history);
+
+            if (data?.length === 0) {
+                handleNewChat();
+            } else {
+                setChats(data || []);
+                if (data && data.length > 0 && !selectedId) {
+                    setSelectedId(data[0].id);
+                    setHistory(data[0].message_history);
+                }
             }
+
+
         } catch (error: any) {
             setError(error.message);
         } finally {
@@ -99,7 +106,8 @@ export default function ChatHistorySidebar() {
                         >
                             <div className="flex items-center gap-2 text-gray-900">
                                 <MessageSquare size={18} className="text-amber-600"/>
-                                <span className="font-medium">{conv?.message_history && conv.message_history[0].content}</span>
+                                <span
+                                    className="font-medium">{conv?.message_history && conv.message_history[0].content}</span>
                             </div>
                             <span
                                 className="text-gray-500 text-sm truncate">{new Date(conv.updated_at).toLocaleString()}</span>
